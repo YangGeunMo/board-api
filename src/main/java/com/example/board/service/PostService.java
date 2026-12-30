@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -26,5 +27,21 @@ public class PostService {
 
         Post savePost = postRepository.save(newPost);
         return PostResponse.from(savePost);
+    }
+
+    //게시글 전체 조회
+    public List<PostResponse> findAll() {
+        List<PostResponse> findAll = postRepository.findAll()
+                .stream()
+                .map(PostResponse::from)
+                .toList();
+        return findAll;
+
+    }
+
+    //게시글 특정 조회
+    public PostResponse findById(Long id) {
+        Post post = postRepository.findById(id).orElseThrow();
+        return PostResponse.from(post);
     }
 }
