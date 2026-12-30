@@ -53,4 +53,14 @@ public class CommentService {
         comment.updateComment(request.content());
         return CommentResponse.from(comment);
     }
+    //댓글 삭제
+    public void deleteComment(Long postId, Long commentId) {
+        Comment comment = commentRepository.findByCommentIdAndPost_PostId(commentId, postId)
+                .orElseThrow(() -> new IllegalArgumentException("댓글을 찾을 수 없습니다."));
+
+        Post post = comment.getPost();
+        post.decreaseCommentCount();
+        commentRepository.delete(comment);
+
+    }
 }
