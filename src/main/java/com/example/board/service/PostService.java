@@ -52,4 +52,9 @@ public class PostService {
         Post savePost = postRepository.save(post);
         return PostResponse.from(savePost);
     }
+    //게시글 삭제
+    public void deletePost(Long id) {
+        Post post = postRepository.findById(id).orElseThrow();
+        postRepository.delete(post);
+    }
 }
