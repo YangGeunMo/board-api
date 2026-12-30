@@ -4,9 +4,9 @@ import com.example.board.dto.post.PostRequest;
 import com.example.board.dto.post.PostResponse;
 import com.example.board.service.PostService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -18,5 +18,17 @@ public class PostController {
     @PostMapping("/api/posts")
     public PostResponse createPost(@RequestBody PostRequest request) {
         return postService.createPost(request);
+    }
+
+    //게시글 전체 조회
+    @GetMapping("/api/posts")
+    public List<PostResponse> getPost() {
+        return postService.findAll();
+    }
+
+    //게시글 특정 조회
+    @GetMapping("/api/posts/{id}")
+    public PostResponse findId(@PathVariable Long id) {
+        return postService.findById(id);
     }
 }
