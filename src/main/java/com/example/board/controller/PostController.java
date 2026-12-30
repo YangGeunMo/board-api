@@ -31,4 +31,10 @@ public class PostController {
     public PostResponse findId(@PathVariable Long id) {
         return postService.findById(id);
     }
+
+    //게시글 수정
+    @PutMapping("/api/posts/{id}")
+    public PostResponse updatePost(@PathVariable Long id, @RequestBody PostRequest request) {
+        return postService.updatePost(id, request);
+    }
 }

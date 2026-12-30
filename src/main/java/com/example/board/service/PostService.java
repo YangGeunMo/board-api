@@ -44,4 +44,12 @@ public class PostService {
         Post post = postRepository.findById(id).orElseThrow();
         return PostResponse.from(post);
     }
+
+    //게시글 수정
+    public PostResponse updatePost(Long id,PostRequest request) {
+        Post post = postRepository.findById(id).orElseThrow();
+        post.updatePost(request.content());
+        Post savePost = postRepository.save(post);
+        return PostResponse.from(savePost);
+    }
 }
