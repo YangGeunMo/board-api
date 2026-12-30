@@ -44,4 +44,13 @@ public class CommentService {
                 .map(CommentResponse::from)
                 .toList();
     }
+
+    //댓글 수정
+    public CommentResponse updateComment(Long postId, Long commentId, CommentRequest request) {
+        Comment comment = commentRepository.findByCommentIdAndPost_PostId(commentId, postId)
+                .orElseThrow(() -> new IllegalArgumentException("댓글을 찾을 수 없습니다."));
+
+        comment.updateComment(request.content());
+        return CommentResponse.from(comment);
+    }
 }

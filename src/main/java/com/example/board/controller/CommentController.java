@@ -31,4 +31,14 @@ public class CommentController {
     ) {
         return commentService.getComment(postId);
     }
+
+    //댓글 수정
+    @PutMapping("/api/posts/{postId}/comments/{commentId}")
+    public CommentResponse updateComment(
+            @PathVariable Long postId,
+            @PathVariable Long commentId,
+            @Valid @RequestBody CommentRequest request
+    ) {
+        return commentService.updateComment(postId, commentId, request);
+    }
 }
