@@ -41,4 +41,14 @@ public class CommentController {
     ) {
         return commentService.updateComment(postId, commentId, request);
     }
+
+    //삭제
+    @DeleteMapping("/api/posts/{postId}/comments/{commentId}")
+    public void delete(
+            @PathVariable Long postId,
+            @PathVariable Long commentId
+    ) {
+        commentService.deleteComment(postId, commentId);
+
+    }
 }
