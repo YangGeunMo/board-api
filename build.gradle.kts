@@ -18,6 +18,13 @@ repositories {
 }
 
 dependencies {
+	//H2
+	implementation("org.springframework.boot:spring-boot-h2console")
+	//Spring Data JPA
+	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+	//Validation
+	implementation("org.springframework.boot:spring-boot-starter-validation")
+
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	compileOnly("org.projectlombok:lombok")
 	annotationProcessor("org.projectlombok:lombok")
