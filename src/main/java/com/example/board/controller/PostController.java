@@ -37,4 +37,9 @@ public class PostController {
     public PostResponse updatePost(@PathVariable Long id, @RequestBody PostRequest request) {
         return postService.updatePost(id, request);
     }
+    //게시글 삭제
+    @DeleteMapping("/api/posts/{id}")
+    public void deletePost(@PathVariable Long id) {
+        postService.deletePost(id);
+    }
 }
