@@ -5,10 +5,9 @@ import com.example.board.dto.comment.CommentResponse;
 import com.example.board.service.CommentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -23,5 +22,13 @@ public class CommentController {
             @Valid @RequestBody CommentRequest request
     ) {
         return commentService.createComment(postId, request);
+    }
+
+    //댓글 조회
+    @GetMapping("/api/posts/{postId}/comments")
+    public List<CommentResponse> getComment(
+            @PathVariable Long postId
+    ) {
+        return commentService.getComment(postId);
     }
 }

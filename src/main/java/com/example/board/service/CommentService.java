@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @Transactional
@@ -34,5 +35,13 @@ public class CommentService {
         post.increaseCommentCount();
         Comment saveComment = commentRepository.save(comment);
         return CommentResponse.from(saveComment);
+    }
+
+    //댓글 조회
+    public List<CommentResponse> getComment(Long postId) {
+        return commentRepository.findByPost_PostIdOrderByCreatedAtDesc(postId)
+                .stream()
+                .map(CommentResponse::from)
+                .toList();
     }
 }
