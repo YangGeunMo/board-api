@@ -24,6 +24,11 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	//Validation
 	implementation("org.springframework.boot:spring-boot-starter-validation")
+	//security
+	implementation("org.springframework.boot:spring-boot-starter-security")
+	//Argon2
+	implementation("org.bouncycastle:bcprov-jdk18on:1.82")
+
 
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	compileOnly("org.projectlombok:lombok")
